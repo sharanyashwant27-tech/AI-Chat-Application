@@ -1,0 +1,16 @@
+{
+  "appName": "AI Chat Application",
+  "version": "1.0.0",
+  "description": "A full-stack chat platform powered by Spring Boot and React",
+  "features": [
+    "Real-time messaging",
+    "User authentication",
+    "Chat history",
+    "AI-powered responses"
+  ],
+  "theme": {
+    "primaryColor": "#4f46e5",
+    "backgroundColor": "#f8fafc"
+  },
+  "status": "running"
+}

@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Debug AI Chat Application",
+      "request": "launch",
+      "mainClass": "com.aichat.application.AiChatApplication",
+      "projectName": "ai-chat-application",
+      "cwd": "${workspaceFolder}/backend/Spring Boot Project",
+      "env": {
+        "DB_URL": "jdbc:mysql://localhost:3306/ai_chat_application",
+        "DB_USERNAME": "root",
+        "DB_PASSWORD": "root",
+        "SERVER_PORT": "8081"
+      }
+    },
+  ]
+}

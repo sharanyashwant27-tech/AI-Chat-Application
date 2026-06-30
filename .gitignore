@@ -1,0 +1,23 @@
+# Build output
+**/target/
+**/dist/
+frontend/node/
+
+# Dependencies
+**/node_modules/
+
+# IDE
+.idea/
+*.iml
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
