@@ -21,6 +21,9 @@ services:
       context: ../..
       dockerfile: backend/Spring Boot Project/Dockerfile
     container_name: ai-chat-app
+    env_file:
+      - path: ../../.env
+        required: false
     ports:
       - "8082:8080"
     environment:

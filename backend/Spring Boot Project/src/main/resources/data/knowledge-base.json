@@ -1,0 +1,253 @@
+[
+  {
+    "keywords": ["tech stack", "technologies", "built with", "frameworks", "what languages"],
+    "examples": [
+      "what is the tech stack",
+      "what technologies does this project use",
+      "which frameworks are used"
+    ],
+    "answer": "This project uses:\n• Backend: Java 17, Spring Boot 3.3.5 (Web, Data JPA, Validation), Lombok\n• Frontend: React 18 + Vite 6\n• Database: MySQL 8.4 with Hibernate/JPA\n• Build: Maven + frontend-maven-plugin (builds React during mvn package)\n• DevOps: Docker, Docker Compose, Fabric8 docker-maven-plugin\n• AI: Smart assistant with built-in knowledge, Wikipedia lookup, and secure server-side AI integration"
+  },
+  {
+    "keywords": ["what is this", "about this app", "about the application", "what does this do", "purpose of this"],
+    "examples": [
+      "what is this application",
+      "what does this app do",
+      "explain this project to me"
+    ],
+    "answer": "AI Chat Application is a full-stack Q&A chat app. You type a question in the React UI, it is sent to Spring Boot via POST /api/chat, the backend generates an answer, stores both messages in MySQL, and returns the reply. The app is published at http://localhost:8082 when running in Docker."
+  },
+  {
+    "keywords": ["how does chat work", "how chat works", "message flow", "send a message", "how messages work"],
+    "examples": [
+      "how does the chat work",
+      "what happens when I send a message",
+      "explain the chat flow"
+    ],
+    "answer": "When you send a message:\n1. React (ChatApp.jsx) calls POST /api/chat with your text and sessionId\n2. ChatService saves your message to the chat_messages table (role: USER)\n3. AiChatService generates a reply using the built-in knowledge engine\n4. The assistant reply is saved (role: ASSISTANT) and both messages are returned\n5. Your sessionId is stored in browser localStorage so history reloads on refresh"
+  },
+  {
+    "keywords": ["chat history", "previous messages", "message history", "see old messages", "reload history"],
+    "examples": [
+      "where is my chat history stored",
+      "how do I see previous messages",
+      "will my messages be saved"
+    ],
+    "answer": "Chat history is stored in MySQL in the chat_messages table (columns: sessionId, role, content, createdAt). On page load, React calls GET /api/chat/history?sessionId=... using the sessionId from localStorage (key: ai-chat-session-id). Each browser keeps its own session unless you clear localStorage."
+  },
+  {
+    "keywords": ["session", "session id", "sessionid", "conversation id"],
+    "examples": [
+      "what is a session id",
+      "how is my session tracked",
+      "do I need to create a session"
+    ],
+    "answer": "A sessionId is a UUID that groups your messages into one conversation. React auto-generates it on first visit (crypto.randomUUID()) and saves it in localStorage. You do not need to create one manually — POST /api/chat creates a new sessionId if none is provided."
+  },
+  {
+    "keywords": ["docker", "docker compose", "run with docker", "start docker", "container"],
+    "examples": [
+      "how do I run this with docker",
+      "how to start the app in docker",
+      "docker commands to run the project"
+    ],
+    "answer": "To run the full stack in Docker:\n\ncd \"backend/Spring Boot Project\"\nmvn clean package docker:build\ndocker compose up -d\n\nThis starts:\n• ai-chat-mysql (MySQL 8.4 on port 3306)\n• ai-chat-app (Spring Boot + React on http://localhost:8082)\n\nStop with: docker compose down"
+  },
+  {
+    "keywords": ["port 8082", "8082", "which port", "what port", "localhost url", "open the app"],
+    "examples": [
+      "what port is the app running on",
+      "how do I access the application",
+      "what is the localhost url"
+    ],
+    "answer": "The app is published at http://localhost:8082 (host port 8082 maps to container port 8080). Key URLs:\n• UI: http://localhost:8082\n• Chat API: POST http://localhost:8082/api/chat\n• History: GET http://localhost:8082/api/chat/history?sessionId=...\n• Config: GET http://localhost:8082/api/config"
+  },
+  {
+    "keywords": ["port in use", "port already", "8080 in use", "8081 in use", "address already in use", "bind failed"],
+    "examples": [
+      "port already in use error",
+      "cannot start because port is taken",
+      "web server failed to start port"
+    ],
+    "answer": "Port conflict fix:\n• Docker uses 8082 by default (see docker-compose.yml: \"8082:8080\")\n• If 8082 is taken, change to \"8083:8080\" in docker-compose.yml and rebuild\n• For local mvn spring-boot:run, set $env:SERVER_PORT=\"8083\"\n• Find what's using a port: netstat -ano | findstr \":8082\"\n• Another Java app on 8080 won't affect Docker since this app uses 8082"
+  },
+  {
+    "keywords": ["mysql", "database", "connection refused", "mysql not running", "db connection", "hikari"],
+    "examples": [
+      "mysql connection refused",
+      "cannot connect to database",
+      "communications link failure mysql"
+    ],
+    "answer": "MySQL connection issues — check these steps:\n1. Start MySQL: docker compose up -d mysql\n2. Wait until healthy: docker compose ps (status should show \"healthy\")\n3. Verify credentials: DB_USERNAME=root, DB_PASSWORD=root, database=ai_chat_application\n4. Local (non-Docker) URL: jdbc:mysql://localhost:3306/ai_chat_application\n5. Docker app URL: jdbc:mysql://mysql:3306/ai_chat_application (host is \"mysql\", not localhost)"
+  },
+  {
+    "keywords": ["java_home", "java home", "maven not working", "maven error", "jdk not found"],
+    "examples": [
+      "JAVA_HOME is not defined correctly",
+      "maven says java home is wrong",
+      "how to fix java home"
+    ],
+    "answer": "JAVA_HOME must point to the real JDK folder, not a shortcut name.\n\nExample (Windows):\nJAVA_HOME=C:\\Program Files\\Java\\jdk-25.0.3\n\nCommon mistake: setting jdk-25 when only jdk-25.0.3 exists.\n\nVerify:\njava -version\nmvn -version\n\nBoth should show the same JDK path. Open a new terminal after changing environment variables."
+  },
+  {
+    "keywords": ["maven build", "mvn package", "build the project", "compile", "how to build"],
+    "examples": [
+      "how do I build the project",
+      "maven build commands",
+      "how to compile frontend and backend"
+    ],
+    "answer": "Build from the folder containing pom.xml:\n\ncd \"backend/Spring Boot Project\"\nmvn clean package\n\nThis automatically:\n1. Installs Node 20 via frontend-maven-plugin\n2. Runs npm install && npm run build in frontend/\n3. Copies React dist/ into target/classes/static/\n4. Compiles Java and creates ai-chat-application-0.0.1-SNAPSHOT.jar\n\nAdd Docker image: mvn clean package docker:build"
+  },
+  {
+    "keywords": ["mvn from root", "wrong directory", "no pom.xml", "where to run maven"],
+    "examples": [
+      "mvn spring-boot:run not working from root",
+      "where is pom.xml",
+      "which folder do I run maven from"
+    ],
+    "answer": "pom.xml is located at:\nbackend/Spring Boot Project/pom.xml\n\nRunning mvn from the repo root will fail. Always run Maven commands from:\ncd \"backend/Spring Boot Project\""
+  },
+  {
+    "keywords": ["debug", "debugger", "breakpoint", "f5", "launch.json", "cursor debug", "vscode debug"],
+    "examples": [
+      "how do I debug this application",
+      "how to set breakpoints",
+      "debug on port 8082"
+    ],
+    "answer": "Debug steps in Cursor/VS Code:\n1. docker compose up -d mysql\n2. Open Run and Debug (Ctrl+Shift+D)\n3. Select \"Debug AI Chat Application (Port 8082)\"\n4. Press F5\n5. Set breakpoints in ChatController, ChatService, or AiChatService\n6. Open http://localhost:8082 and send a chat message\n\nOr via Maven:\nmvn spring-boot:run -Dspring-boot.run.profiles=debug\n\nSee DEBUG.md for full details."
+  },
+  {
+    "keywords": ["application-debug", "debug profile", "debug properties", "debug logging"],
+    "examples": [
+      "what is the debug profile",
+      "how to enable debug logging",
+      "application-debug.properties"
+    ],
+    "answer": "The debug Spring profile (application-debug.properties) enables:\n• server.port=8082\n• DEBUG logging for com.aichat and org.springframework.web\n• SQL logging (spring.jpa.show-sql=true)\n• MySQL credentials: root/root on localhost:3306\n\nActivate with: --spring.profiles.active=debug"
+  },
+  {
+    "keywords": ["api", "endpoints", "rest api", "post api", "chat endpoint"],
+    "examples": [
+      "what are the api endpoints",
+      "how to call the chat api",
+      "rest api documentation"
+    ],
+    "answer": "API endpoints:\n\nPOST /api/chat\nBody: {\"message\": \"your question\", \"sessionId\": \"optional-uuid\"}\nReturns: sessionId, userMessage, assistantMessage\n\nGET /api/chat/history?sessionId=your-uuid\nReturns: array of messages ordered by time\n\nGET /api/config\nReturns: app name, version, features, theme from chat-config.json\n\nTest with curl:\ncurl -X POST http://localhost:8082/api/chat -H \"Content-Type: application/json\" -d \"{\\\"message\\\":\\\"What is the tech stack?\\\"}\""
+  },
+  {
+    "keywords": ["how answers generated", "knowledge base", "knowledge-base.json", "ai engine"],
+    "examples": [
+      "how are answers generated",
+      "what is knowledge-base.json",
+      "how does the ai work"
+    ],
+    "answer": "Answer generation (AiChatService.java):\n1. Primary AI service processes your question securely on the server\n2. KnowledgeBaseService matches against knowledge-base.json\n3. External sources (e.g. Wikipedia) may supplement factual answers\n\nThe knowledge base is at src/main/resources/data/knowledge-base.json. API keys and secrets are never exposed to users or the frontend."
+  },
+  {
+    "keywords": ["frontend dev", "react dev", "vite dev", "npm run dev", "frontend only"],
+    "examples": [
+      "how to run frontend separately",
+      "react development server",
+      "vite dev mode"
+    ],
+    "answer": "Standalone frontend development:\n\ncd frontend\nnpm install\nnpm run dev\n\nVite runs on http://localhost:5173 and proxies /api to http://localhost:8082.\n\nYou still need the backend running (Docker or mvn spring-boot:run) for chat to work."
+  },
+  {
+    "keywords": ["project structure", "folder structure", "where is frontend", "where is backend", "file location"],
+    "examples": [
+      "explain the project structure",
+      "where are the source files",
+      "what is in each folder"
+    ],
+    "answer": "Project layout:\n• frontend/ — React app (ChatApp.jsx, Vite config)\n• backend/Spring Boot Project/ — Spring Boot backend\n  - src/main/java/.../controller/ — REST APIs (ChatController, ConfigController)\n  - src/main/java/.../service/ — ChatService, AiChatService, KnowledgeBaseService\n  - src/main/java/.../entity/ — ChatMessage JPA entity\n  - src/main/resources/data/ — chat-config.json, knowledge-base.json\n  - pom.xml, Dockerfile, docker-compose.yml\n• .vscode/ — debug launch configs\n• DEBUG.md — debugging guide"
+  },
+  {
+    "keywords": ["environment variables", "env variables", ".env", "configuration", "db_password", "db_url"],
+    "examples": [
+      "what environment variables do I need",
+      "how to configure database credentials",
+      "env file setup"
+    ],
+    "answer": "Environment variables for local/Docker setup (see .env.example):\n\nDB_URL — jdbc:mysql://localhost:3306/ai_chat_application\nDB_USERNAME — root (default)\nDB_PASSWORD — root in Docker\nSERVER_PORT — 8080 in container, 8082 for local debug\n\nSecrets such as API keys belong only in .env on the server. They are never committed to git or sent to the browser."
+  },
+  {
+    "keywords": ["run tests", "mvn test", "unit tests", "testing"],
+    "examples": [
+      "how to run tests",
+      "how do I test the backend",
+      "mvn test command"
+    ],
+    "answer": "Run backend tests:\n\ncd \"backend/Spring Boot Project\"\nmvn test\n\nTests use an in-memory H2 database (src/test/resources/application.properties) so MySQL is not required. The main test verifies Spring context loads successfully."
+  },
+  {
+    "keywords": ["stop app", "shutdown", "docker down", "stop containers", "restart"],
+    "examples": [
+      "how do I stop the application",
+      "how to restart docker containers",
+      "docker compose down"
+    ],
+    "answer": "Stop the Docker stack:\n\ncd \"backend/Spring Boot Project\"\ndocker compose down\n\nRestart with rebuild:\ndocker compose up -d --build\n\nView logs:\ndocker compose logs -f app\n\nCheck status:\ndocker compose ps"
+  },
+  {
+    "keywords": ["github", "repository", "git clone", "source code"],
+    "examples": [
+      "where is the github repo",
+      "how to clone this project",
+      "git repository url"
+    ],
+    "answer": "GitHub repository:\nhttps://github.com/sharanyashwant27-tech/AI-Chat-Application\n\nClone:\ngit clone https://github.com/sharanyashwant27-tech/AI-Chat-Application.git"
+  },
+  {
+    "keywords": ["chat not working", "error sending", "failed to send", "not responding", "blank page"],
+    "examples": [
+      "chat is not working",
+      "I get an error when sending a message",
+      "the page is not loading"
+    ],
+    "answer": "Troubleshooting checklist:\n1. Is the app running? → docker compose ps or open http://localhost:8082/api/config\n2. Is MySQL healthy? → docker compose ps (mysql should show \"healthy\")\n3. Check app logs → docker compose logs app\n4. Browser console (F12) for frontend errors\n5. Test API directly:\n   curl -X POST http://localhost:8082/api/chat -H \"Content-Type: application/json\" -d \"{\\\"message\\\":\\\"hello\\\"}\"\n6. Rebuild if code changed: mvn clean package docker:build && docker compose up -d --build"
+  },
+  {
+    "keywords": ["dependencies", "pom.xml dependencies", "spring boot starters", "libraries used"],
+    "examples": [
+      "what dependencies are used",
+      "what is in pom.xml",
+      "which spring starters"
+    ],
+    "answer": "Maven dependencies (pom.xml):\n• spring-boot-starter-web — REST API\n• spring-boot-starter-data-jpa — database access\n• spring-boot-starter-validation — request validation\n• mysql-connector-j — MySQL driver\n• lombok — reduces boilerplate\n• spring-boot-starter-test + h2 — testing\n\nBuild plugins: frontend-maven-plugin, docker-maven-plugin, spring-boot-maven-plugin"
+  },
+  {
+    "keywords": ["jpa", "entity", "chat_messages", "table", "hibernate", "ddl-auto"],
+    "examples": [
+      "what database tables are created",
+      "how is chat data stored",
+      "chat_messages table"
+    ],
+    "answer": "JPA entity: ChatMessage (table: chat_messages)\nColumns:\n• id — auto-generated primary key\n• sessionId — groups messages per conversation\n• role — USER or ASSISTANT\n• content — message text (TEXT column)\n• createdAt — timestamp\n\nHibernate auto-creates/updates the schema (spring.jpa.hibernate.ddl-auto=update)."
+  },
+  {
+    "keywords": ["hello", "hi", "hey", "good morning", "good evening"],
+    "examples": [
+      "hello",
+      "hi there",
+      "hey how are you"
+    ],
+    "answer": "Hello! I'm the AI assistant for this chat application. I can answer specific questions about:\n• Running the app with Docker on port 8082\n• The tech stack and project structure\n• Chat API, message history, and sessions\n• Debugging in Cursor/VS Code\n• Fixing JAVA_HOME, MySQL, and port errors\n\nTry: \"How does the chat work?\" or \"MySQL connection refused — what do I do?\""
+  },
+  {
+    "keywords": ["help", "how to use", "what can you do", "what can i ask"],
+    "examples": [
+      "help me",
+      "what can you help with",
+      "how do I use this chat"
+    ],
+    "answer": "Type a question and press Send or Enter. Here are realistic things you can ask:\n\n• \"How do I run this with Docker?\"\n• \"What happens when I send a message?\"\n• \"MYSQL connection refused — how do I fix it?\"\n• \"How do I debug with breakpoints on port 8082?\"\n• \"What API endpoints are available?\"\n• \"What is machine learning?\"\n• \"Where is my chat history stored?\""
+  },
+  {
+    "keywords": ["thank", "thanks", "appreciate"],
+    "examples": [
+      "thank you",
+      "thanks for the help"
+    ],
+    "answer": "You're welcome! If you have more questions about setup, Docker, the chat API, debugging, or troubleshooting, just ask."
+  }
+]

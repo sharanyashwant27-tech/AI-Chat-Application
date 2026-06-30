@@ -1,12 +1,14 @@
 {
   "appName": "AI Chat Application",
-  "version": "1.0.0",
-  "description": "A full-stack chat platform powered by Spring Boot and React",
+  "version": "1.1.0",
+  "description": "Ask me anything — programming, science, career, health, history, technology, and more",
   "features": [
-    "Real-time messaging",
-    "User authentication",
-    "Chat history",
-    "AI-powered responses"
+    "Any-topic Q&A",
+    "Programming & tech help",
+    "Science & education",
+    "Career & productivity tips",
+    "Chat history saved in MySQL",
+    "Smart AI-powered responses"
   ],
   "theme": {
     "primaryColor": "#4f46e5",

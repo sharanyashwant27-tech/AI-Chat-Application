@@ -13,10 +13,13 @@ frontend/node/
 # Logs
 *.log
 
-# Environment
+# Environment — NEVER commit real API keys or passwords
 .env
 .env.*
 !.env.example
+**/secrets/
+*.pem
+*.key
 
 # OS
 .DS_Store

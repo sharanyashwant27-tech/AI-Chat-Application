@@ -1,0 +1,152 @@
+[
+  {
+    "keywords": ["machine learning", "ml", "artificial intelligence", "deep learning"],
+    "examples": ["what is machine learning", "explain artificial intelligence", "how does deep learning work"],
+    "answer": "Machine Learning (ML) is a branch of AI where computers learn patterns from data instead of being explicitly programmed for every rule.\n\nKey concepts:\n• **Supervised learning** — learns from labeled examples (e.g. spam detection)\n• **Unsupervised learning** — finds patterns in unlabeled data (e.g. customer segmentation)\n• **Deep learning** — uses neural networks with many layers for complex tasks like image and language understanding\n\nCommon uses: recommendations (Netflix, Spotify), voice assistants, fraud detection, medical imaging, and chatbots like this one."
+  },
+  {
+    "keywords": ["java programming", "learn java", "java language", "what is java"],
+    "examples": ["how do I learn java", "what is java used for", "explain java programming"],
+    "answer": "Java is a popular, platform-independent programming language (\"write once, run anywhere\").\n\n**Used for:** enterprise apps, Android development, backend APIs (Spring Boot), big data, and banking systems.\n\n**How to learn:**\n1. Install JDK and set JAVA_HOME\n2. Learn syntax: variables, loops, OOP (classes, inheritance)\n3. Practice on HackerRank, LeetCode, or build small projects\n4. Move to Spring Boot for web development\n\nThis project itself is built with Java 17 and Spring Boot 3!"
+  },
+  {
+    "keywords": ["python", "learn python", "python programming"],
+    "examples": ["how to learn python", "what is python used for", "is python good for beginners"],
+    "answer": "Python is one of the best languages for beginners. It's readable, versatile, and widely used.\n\n**Used for:** web development (Django, Flask), data science, machine learning (TensorFlow, PyTorch), automation, scripting, and AI.\n\n**Getting started:**\n1. Install Python from python.org\n2. Learn basics: variables, functions, lists, dictionaries\n3. Build projects: calculator, web scraper, data analysis\n4. Explore libraries based on your interest (pandas for data, Flask for web)"
+  },
+  {
+    "keywords": ["react", "reactjs", "learn react", "what is react"],
+    "examples": ["what is react", "how to learn react", "react vs angular"],
+    "answer": "React is a JavaScript library for building user interfaces, created by Meta.\n\n**Key ideas:**\n• **Components** — reusable UI building blocks\n• **State** — data that changes over time (useState)\n• **Props** — data passed between components\n• **Virtual DOM** — efficient UI updates\n\nThis project's frontend uses React 18 with Vite. To learn React:\n1. Know HTML, CSS, and JavaScript basics\n2. Follow the official React tutorial at react.dev\n3. Build a todo app, then a chat app like this one!"
+  },
+  {
+    "keywords": ["spring boot", "what is spring", "spring framework"],
+    "examples": ["what is spring boot", "why use spring boot", "spring boot tutorial"],
+    "answer": "Spring Boot is a Java framework that makes it easy to build production-ready applications.\n\n**Features:**\n• Auto-configuration — sensible defaults\n• Embedded server (Tomcat) — no separate deployment needed\n• Spring Data JPA — database access made simple\n• REST API support — build backends quickly\n\n**Typical stack:** Spring Boot + MySQL + React frontend (exactly like this project).\n\nStart at spring.io/guides with the \"Building a RESTful Web Service\" guide."
+  },
+  {
+    "keywords": ["photosynthesis", "plants", "how plants make food"],
+    "examples": ["what is photosynthesis", "explain photosynthesis", "how do plants make food"],
+    "answer": "Photosynthesis is the process plants use to convert sunlight, water, and carbon dioxide into glucose (food) and oxygen.\n\n**Equation:** 6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂\n\n**Steps:**\n1. Light reactions (in thylakoids) — capture solar energy\n2. Calvin cycle (in stroma) — build glucose from CO₂\n\nThis process is essential for life on Earth — it produces the oxygen we breathe and forms the base of most food chains."
+  },
+  {
+    "keywords": ["gravity", "law of gravity", "newton gravity"],
+    "examples": ["what is gravity", "explain gravity", "why do things fall"],
+    "answer": "Gravity is the force of attraction between objects with mass. Newton's law: F = G(m₁m₂)/r²\n\n**Key points:**\n• Earth's gravity pulls objects toward its center (9.8 m/s² acceleration)\n• Larger mass = stronger gravitational pull\n• Einstein's General Relativity describes gravity as curvature of spacetime\n\nGravity keeps planets in orbit, causes tides, and gives us weight."
+  },
+  {
+    "keywords": ["climate change", "global warming", "greenhouse effect"],
+    "examples": ["what is climate change", "explain global warming", "causes of climate change"],
+    "answer": "Climate change refers to long-term shifts in global temperatures and weather patterns.\n\n**Main causes:**\n• Burning fossil fuels (coal, oil, gas) → CO₂ emissions\n• Deforestation — fewer trees to absorb CO₂\n• Industrial agriculture and methane emissions\n\n**Effects:** rising sea levels, extreme weather, ecosystem disruption\n\n**What you can do:** reduce energy use, use public transport, support renewable energy, and stay informed."
+  },
+  {
+    "keywords": ["world war", "ww2", "world war 2", "second world war"],
+    "examples": ["what caused world war 2", "when was world war 2", "explain world war ii"],
+    "answer": "World War II (1939–1945) was the deadliest conflict in human history.\n\n**Key causes:**\n• Rise of fascism (Nazi Germany, Italy, Japan)\n• Treaty of Versailles aftermath\n• Economic depression and territorial expansion\n\n**Major events:** invasion of Poland (1939), Pearl Harbor (1941), D-Day (1944), atomic bombs on Japan (1945)\n\n**Outcome:** Allied victory, formation of the UN, beginning of the Cold War, and reshaping of global politics."
+  },
+  {
+    "keywords": ["resume", "cv", "job interview", "career advice"],
+    "examples": ["how to write a resume", "job interview tips", "career advice for students"],
+    "answer": "Career tips for resumes and interviews:\n\n**Resume:**\n• Keep it 1 page (2 for experienced professionals)\n• Use action verbs: \"Built\", \"Led\", \"Designed\"\n• Quantify results: \"Improved performance by 40%\"\n• Tailor for each job application\n\n**Interview:**\n• Research the company beforehand\n• Use the STAR method (Situation, Task, Action, Result)\n• Prepare questions to ask them\n• Practice common questions: strengths, weaknesses, why this role"
+  },
+  {
+    "keywords": ["study tips", "how to study", "exam preparation", "focus"],
+    "examples": ["how to study effectively", "exam preparation tips", "how to focus while studying"],
+    "answer": "Effective study techniques:\n\n1. **Pomodoro Technique** — 25 min focus, 5 min break\n2. **Active recall** — test yourself instead of re-reading\n3. **Spaced repetition** — review material over increasing intervals\n4. **Teach others** — explaining solidifies understanding\n5. **Eliminate distractions** — phone in another room\n6. **Sleep well** — memory consolidation happens during sleep\n\nStart studying early, not the night before!"
+  },
+  {
+    "keywords": ["blockchain", "cryptocurrency", "bitcoin", "web3"],
+    "examples": ["what is blockchain", "explain bitcoin", "what is cryptocurrency"],
+    "answer": "Blockchain is a distributed digital ledger that records transactions across many computers securely.\n\n**Key features:**\n• **Decentralized** — no single authority controls it\n• **Immutable** — records are hard to alter\n• **Transparent** — all participants can verify transactions\n\n**Cryptocurrency** (Bitcoin, Ethereum) uses blockchain for digital money and smart contracts.\n\n**Uses beyond crypto:** supply chain tracking, voting systems, digital identity, and healthcare records."
+  },
+  {
+    "keywords": ["cloud computing", "aws", "azure", "google cloud"],
+    "examples": ["what is cloud computing", "explain aws", "benefits of cloud"],
+    "answer": "Cloud computing delivers computing services (servers, storage, databases, networking) over the internet.\n\n**Models:**\n• **IaaS** — Infrastructure (AWS EC2, Azure VMs)\n• **PaaS** — Platform (Heroku, Google App Engine)\n• **SaaS** — Software (Gmail, Salesforce)\n\n**Benefits:** scalability, pay-as-you-go pricing, no hardware management, global availability.\n\n**Major providers:** AWS (Amazon), Azure (Microsoft), GCP (Google)."
+  },
+  {
+    "keywords": ["healthy diet", "nutrition", "balanced diet", "eat healthy"],
+    "examples": ["how to eat healthy", "what is a balanced diet", "nutrition tips"],
+    "answer": "General nutrition guidelines (not personal medical advice):\n\n• **Eat variety** — fruits, vegetables, whole grains, lean protein, healthy fats\n• **Limit** — processed foods, added sugars, excessive salt\n• **Hydrate** — drink plenty of water throughout the day\n• **Portion control** — listen to hunger cues\n• **Meal planning** — prepare meals ahead to avoid unhealthy choices\n\nConsult a registered dietitian for personalized nutrition advice."
+  },
+  {
+    "keywords": ["exercise", "workout", "fitness", "stay fit"],
+    "examples": ["how to start exercising", "workout tips for beginners", "how much exercise do I need"],
+    "answer": "General fitness guidelines (consult a doctor before starting a new program):\n\n**WHO recommends:** 150 minutes moderate aerobic activity per week + strength training 2x/week\n\n**Beginner tips:**\n• Start with walking, swimming, or cycling\n• Warm up 5–10 minutes before exercise\n• Progress gradually — don't overdo it\n• Mix cardio and strength training\n• Rest days are important for recovery\n\nConsistency beats intensity — even 20 minutes daily makes a difference."
+  },
+  {
+    "keywords": ["stress", "anxiety", "mental health", "relax"],
+    "examples": ["how to manage stress", "reduce anxiety", "mental health tips"],
+    "answer": "General wellness tips for stress management (not a substitute for professional help):\n\n• **Breathe** — try 4-7-8 breathing: inhale 4s, hold 7s, exhale 8s\n• **Exercise** — physical activity reduces cortisol\n• **Sleep** — aim for 7–9 hours nightly\n• **Limit caffeine and screen time** before bed\n• **Talk to someone** — friends, family, or a counselor\n• **Mindfulness** — meditation apps like Headspace or Calm\n\nIf anxiety persists, please reach out to a mental health professional."
+  },
+  {
+    "keywords": ["write essay", "essay writing", "how to write"],
+    "examples": ["how to write an essay", "essay structure", "writing tips"],
+    "answer": "Essay writing structure:\n\n1. **Introduction** — hook the reader, state your thesis\n2. **Body paragraphs** — one main idea each, with evidence and examples\n3. **Conclusion** — summarize key points, restate thesis in new words\n\n**Tips:**\n• Outline before writing\n• Use transition words (however, furthermore, in conclusion)\n• Edit and proofread — read aloud to catch errors\n• Cite sources properly to avoid plagiarism"
+  },
+  {
+    "keywords": ["time management", "productivity", "procrastination"],
+    "examples": ["how to manage time", "stop procrastinating", "productivity tips"],
+    "answer": "Time management and productivity tips:\n\n• **Prioritize** — use Eisenhower Matrix (urgent/important)\n• **Time blocking** — schedule specific tasks in calendar slots\n• **Two-minute rule** — if it takes <2 min, do it now\n• **Break big tasks** into small actionable steps\n• **Limit multitasking** — focus on one thing at a time\n• **Review weekly** — plan your week every Sunday\n\nTools: Todoist, Notion, Google Calendar, or a simple notebook."
+  },
+  {
+    "keywords": ["investing", "stock market", "personal finance", "save money"],
+    "examples": ["how to start investing", "personal finance tips", "how to save money"],
+    "answer": "General personal finance principles (not financial advice):\n\n1. **Emergency fund** — save 3–6 months of expenses\n2. **Budget** — track income vs spending (50/30/20 rule)\n3. **Pay high-interest debt first** — credit cards before investing\n4. **Invest early** — compound interest grows over time\n5. **Diversify** — don't put all money in one stock\n6. **Low-cost index funds** — popular starting point for beginners\n\nConsult a licensed financial advisor for personalized advice."
+  },
+  {
+    "keywords": ["solar system", "planets", "space", "universe"],
+    "examples": ["how many planets are there", "what is the solar system", "explain the universe"],
+    "answer": "Our Solar System has 8 planets orbiting the Sun:\n\n1. Mercury — smallest, closest to Sun\n2. Venus — hottest planet\n3. Earth — our home, only known life\n4. Mars — the \"red planet\"\n5. Jupiter — largest planet\n6. Saturn — famous for its rings\n7. Uranus — rotates on its side\n8. Neptune — windiest planet\n\nPluto was reclassified as a dwarf planet in 2006. The observable universe contains billions of galaxies, each with billions of stars."
+  },
+  {
+    "keywords": ["democracy", "government", "political system", "voting"],
+    "examples": ["what is democracy", "how does voting work", "types of government"],
+    "answer": "Democracy is a system of government where power comes from the people, typically through voting.\n\n**Types:**\n• **Direct democracy** — citizens vote on laws directly\n• **Representative democracy** — citizens elect officials to make decisions\n\n**Key principles:** free elections, rule of law, freedom of speech, and protection of minority rights.\n\nMost modern democracies are representative — citizens vote for presidents, parliament members, or local officials."
+  },
+  {
+    "keywords": ["internet", "how internet works", "www", "web"],
+    "examples": ["how does the internet work", "what is the world wide web", "how does wifi work"],
+    "answer": "The Internet is a global network of connected computers communicating via standardized protocols (TCP/IP).\n\n**How it works:**\n1. Your device sends a request (e.g. opening a website)\n2. Request travels through routers to a server\n3. Server processes the request and sends back data\n4. Your browser renders the response\n\n**Key terms:**\n• **DNS** — translates domain names (google.com) to IP addresses\n• **HTTP/HTTPS** — protocols for web communication\n• **WiFi** — wireless connection to a local router, which connects to the internet"
+  },
+  {
+    "keywords": ["cybersecurity", "password security", "hacking", "stay safe online"],
+    "examples": ["how to stay safe online", "password tips", "what is cybersecurity"],
+    "answer": "Cybersecurity basics for everyone:\n\n• **Strong passwords** — 12+ characters, mix of types; use a password manager\n• **Two-factor authentication (2FA)** — enable on all important accounts\n• **Update software** — patches fix security vulnerabilities\n• **Beware phishing** — don't click suspicious links or emails\n• **Public WiFi** — use a VPN on untrusted networks\n• **Back up data** — protect against ransomware\n\nNever share passwords or OTP codes with anyone."
+  },
+  {
+    "keywords": ["docker general", "what is containerization", "kubernetes", "devops"],
+    "examples": ["what is docker used for", "explain containers", "what is kubernetes"],
+    "answer": "Docker is a platform for building and running applications in containers — lightweight, portable environments.\n\n**Benefits:**\n• \"Works on my machine\" problem solved\n• Consistent dev/staging/production environments\n• Fast startup compared to virtual machines\n\n**Kubernetes (K8s)** orchestrates containers at scale — auto-scaling, load balancing, and self-healing.\n\n**DevOps** combines development and operations for faster, more reliable software delivery using CI/CD pipelines."
+  },
+  {
+    "keywords": ["sql", "database query", "learn sql", "what is sql"],
+    "examples": ["what is sql", "how to learn sql", "sql basics"],
+    "answer": "SQL (Structured Query Language) is used to manage and query relational databases.\n\n**Essential commands:**\n• `SELECT` — read data\n• `INSERT` — add rows\n• `UPDATE` — modify rows\n• `DELETE` — remove rows\n• `JOIN` — combine tables\n\n**Example:**\n```sql\nSELECT name, email FROM users WHERE age > 18;\n```\n\nPractice on: SQLZoo, LeetCode SQL, or set up MySQL locally (this project uses MySQL 8.4!)."
+  },
+  {
+    "keywords": ["git", "github", "version control", "learn git"],
+    "examples": ["what is git", "how to use github", "git commands for beginners"],
+    "answer": "Git is a version control system that tracks code changes over time.\n\n**Essential commands:**\n• `git init` — start a repository\n• `git add .` — stage changes\n• `git commit -m \"message\"` — save a snapshot\n• `git push` — upload to remote (GitHub)\n• `git pull` — download latest changes\n• `git branch` — work on features separately\n\n**GitHub** hosts Git repositories online for collaboration. This project's repo: github.com/sharanyashwant27-tech/AI-Chat-Application"
+  },
+  {
+    "keywords": ["learn english", "improve english", "grammar", "vocabulary"],
+    "examples": ["how to improve english", "english learning tips", "how to expand vocabulary"],
+    "answer": "Tips to improve English:\n\n• **Read daily** — books, articles, news in English\n• **Watch content** — movies/YouTube with subtitles, then without\n• **Speak practice** — language exchange apps (HelloTalk, Tandem)\n• **Write a journal** — even a few sentences daily\n• **Learn 5 new words daily** — use them in sentences\n• **Grammar apps** — Grammarly, Duolingo\n\nConsistency is key — 20 minutes daily beats 2 hours once a week."
+  },
+  {
+    "keywords": ["cooking", "recipe", "meal prep", "beginner cooking"],
+    "examples": ["easy recipes for beginners", "how to start cooking", "meal prep ideas"],
+    "answer": "Cooking basics for beginners:\n\n**Starter skills:**\n• Boiling pasta and rice\n• Sautéing vegetables in oil/butter\n• Seasoning with salt, pepper, garlic, herbs\n• Reading and following recipes\n\n**Easy meals to try:**\n• Stir-fry (vegetables + protein + sauce)\n• Pasta with tomato sauce\n• Omelette or scrambled eggs\n• Soup (throw ingredients in pot, simmer)\n\n**Meal prep tip:** cook grains and proteins in bulk on Sunday for the week."
+  },
+  {
+    "keywords": ["travel tips", "packing", "budget travel", "plan a trip"],
+    "examples": ["travel tips for beginners", "how to plan a trip", "budget travel advice"],
+    "answer": "Travel planning tips:\n\n• **Book early** — flights and hotels are cheaper in advance\n• **Travel off-season** — fewer crowds, lower prices\n• **Pack light** — carry-on only saves time and baggage fees\n• **Research local customs** — respect culture and dress codes\n• **Get travel insurance** — protects against cancellations and emergencies\n• **Download offline maps** — Google Maps offline mode\n• **Notify your bank** — avoid card blocks abroad"
+  },
+  {
+    "keywords": ["creativity", "creative ideas", "brainstorm", "innovation"],
+    "examples": ["how to be more creative", "brainstorming techniques", "generate ideas"],
+    "answer": "Techniques to boost creativity:\n\n• **Brainstorming** — write every idea without judging\n• **Mind mapping** — visual branching from a central topic\n• **SCAMPER** — Substitute, Combine, Adapt, Modify, Put to other use, Eliminate, Reverse\n• **Change environment** — new surroundings spark new thoughts\n• **Cross-pollinate** — combine ideas from different fields\n• **Take breaks** — the best ideas often come when you step away\n\nCreativity is a skill — the more you practice, the easier it gets."
+  }
+]

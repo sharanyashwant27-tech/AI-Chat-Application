@@ -4,9 +4,19 @@
     {
       "label": "Start MySQL (Docker)",
       "type": "shell",
-      "command": "docker compose up -d",
+      "command": "docker compose up -d mysql",
       "options": {
         "cwd": "${workspaceFolder}/backend/Spring Boot Project"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Restart App with OpenAI (.env)",
+      "type": "shell",
+      "command": "docker compose up -d --build",
+      "options": {
+        "cwd": "${workspaceFolder}/backend/Spring Boot Project",
+        "envFile": "${workspaceFolder}/.env"
       },
       "problemMatcher": []
     }
