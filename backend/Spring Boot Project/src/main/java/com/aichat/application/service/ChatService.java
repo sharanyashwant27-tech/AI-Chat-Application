@@ -10,6 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 
 @Service
@@ -45,13 +46,13 @@ public class ChatService {
     }
 
     private ChatMessage saveMessage(String sessionId, ChatMessage.MessageRole role, String content) {
-        ChatMessage message = ChatMessage.builder()
+        ChatMessage message = Objects.requireNonNull(ChatMessage.builder()
                 .sessionId(sessionId)
                 .role(role)
                 .content(content)
                 .createdAt(LocalDateTime.now())
-                .build();
-        return chatMessageRepository.save(message);
+                .build());
+        return Objects.requireNonNull(chatMessageRepository.save(message));
     }
 
     private ChatMessageDto toDto(ChatMessage message) {

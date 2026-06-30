@@ -10,6 +10,7 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -48,7 +49,7 @@ public class KnowledgeBaseService {
     private List<KnowledgeEntry> loadEntries(ObjectMapper objectMapper, String... resourcePaths) throws IOException {
         List<KnowledgeEntry> loaded = new ArrayList<>();
         for (String resourcePath : resourcePaths) {
-            try (InputStream inputStream = new ClassPathResource(resourcePath).getInputStream()) {
+            try (InputStream inputStream = new ClassPathResource(Objects.requireNonNull(resourcePath)).getInputStream()) {
                 JsonNode root = objectMapper.readTree(inputStream);
                 for (JsonNode node : root) {
                     List<String> keywords = readTextArray(node, "keywords");

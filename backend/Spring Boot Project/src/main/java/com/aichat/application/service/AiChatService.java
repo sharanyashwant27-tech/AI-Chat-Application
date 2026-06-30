@@ -11,6 +11,8 @@ import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
+import java.util.Objects;
+
 @Service
 public class AiChatService {
 
@@ -85,7 +87,7 @@ public class AiChatService {
 
         JsonNode response = restClient.post()
                 .uri("/chat/completions")
-                .contentType(MediaType.APPLICATION_JSON)
+                .contentType(Objects.requireNonNull(MediaType.APPLICATION_JSON))
                 .header("Authorization", "Bearer " + openAiApiKey)
                 .body(requestBody)
                 .retrieve()
